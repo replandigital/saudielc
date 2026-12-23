@@ -202,3 +202,7 @@ h1,h2,h3,h4{margin:0;line-height:1.3}
 .pc-img img{aspect-ratio:1;object-fit:cover;border-radius:12px;filter:saturate(1.05) brightness(1.04)}
 .pgrid .pc{background:#fff}
 .line img{background:#fff;border:1px solid var(--line);padding:3px}
+
+/* readable text contrast */
+.logo small{color:#80621a}.bs{background:#80621a}.badge{background:#80621a}.news .btn-g{background:#80621a}
+.ft-in .logo small{color:#c9a24a}

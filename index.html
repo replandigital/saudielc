@@ -6,8 +6,9 @@
 <title>السعودية للأجهزة | أجهزة منزلية أصلية بضمان معتمد</title>
 <meta name="description" content="متجر السعودية للأجهزة: أجهزة مطبخ وقهوة وتنظيف ومراوح بأسعار شاملة الضريبة وتوصيل لكل مدن المملكة.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/style.css?v=20261223">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -109,9 +110,9 @@
     <div><a href="#top" class="logo"><span class="lg-ic"><svg class="ic"><use href="#i-plug"/></svg></span><span><b>السعودية للأجهزة</b><small>SAUDI ELC</small></span></a>
       <p>متجر سعودي متخصص في الأجهزة المنزلية الأصلية بضمان الوكيل منذ 2012.</p>
       <p class="sm">سجل تجاري: 1010XXXXXX · الرقم الضريبي: 3XXXXXXXXXXXXX3</p></div>
-    <div><h4>الأقسام</h4><div id="ftCats"></div></div>
-    <div><h4>خدمة العملاء</h4><a href="#">سياسة الإرجاع والاستبدال</a><a href="#">الشحن والتوصيل</a><a href="#">الضمان</a><a href="#">الأسئلة الشائعة</a><button data-open="orders">طلباتي</button></div>
-    <div class="ft-c"><h4>تواصل معنا</h4>
+    <div><h4 role="heading" aria-level="2">الأقسام</h4><div id="ftCats"></div></div>
+    <div><h4 role="heading" aria-level="2">خدمة العملاء</h4><a href="#">سياسة الإرجاع والاستبدال</a><a href="#">الشحن والتوصيل</a><a href="#">الضمان</a><a href="#">الأسئلة الشائعة</a><button data-open="orders">طلباتي</button></div>
+    <div class="ft-c"><h4 role="heading" aria-level="2">تواصل معنا</h4>
       <p><svg class="ic"><use href="#i-phone"/></svg><span dir="ltr">920 000 000</span></p>
       <p><svg class="ic"><use href="#i-mail"/></svg>care@saudielc.sa</p>
       <p><svg class="ic"><use href="#i-pin"/></svg>الرياض، طريق الملك فهد، حي العليا</p>
@@ -127,6 +128,7 @@
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="نافذة"></aside>
 <div class="toast" id="toast" role="status"></div>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/app.js?v=20261223"></script>
+<script>document.querySelectorAll('#drawer,#kzCart,#kzMenu').forEach(d=>{const f=()=>{d.inert=d.getAttribute('aria-hidden')==='true'};f();new MutationObserver(f).observe(d,{attributes:true,attributeFilter:['aria-hidden']})});</script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 const D = window.SE;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const IMG = (id, w = 600) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const IMG = (id, w = 600) => { const m = innerWidth <= 640; return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${m ? Math.min(w, 800) : Math.min(w, 1600)}&q=${m ? 60 : 75}`; };
 const sar = n => (Math.round(n * 100) / 100).toLocaleString('en-US', {maximumFractionDigits: 2}) + ' ر.س';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const store = {get(k, d) { try { return JSON.parse(localStorage.getItem('se_' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('se_' + k, JSON.stringify(v)); } catch (e) {} }};
@@ -15,7 +15,7 @@ let filter = {cat: '', q: '', sort: ''};
 
 $$('img[data-src]').forEach(im => { im.src = IMG(im.dataset.src, +im.dataset.w || 600); im.loading = 'lazy'; });
 let tt; const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('is-on'), 2400); };
-const stars = r => `<span class="stars" aria-label="التقييم ${r} من 5">${[1, 2, 3, 4, 5].map(i => `<svg class="ic ${i <= Math.round(r) ? 'on' : ''}"><use href="#i-star"/></svg>`).join('')}</span>`;
+const stars = r => `<span class="stars" role="img" aria-label="التقييم ${r} من 5">${[1, 2, 3, 4, 5].map(i => `<svg class="ic ${i <= Math.round(r) ? 'on' : ''}"><use href="#i-star"/></svg>`).join('')}</span>`;
 
 /* ---------- render ---------- */
 $('#catGrid').innerHTML = D.cats.map(c => `<button class="cat" data-cat="${c.id}"><span class="cimg"><img src="${IMG(c.img, 400)}" alt="" loading="lazy"></span><b>${c.n}</b><small>${P.filter(p => p.cat === c.id).length} منتج</small></button>`).join('');
