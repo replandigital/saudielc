@@ -3,7 +3,8 @@
 const D = window.SE;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const IMG = (id, w = 600) => { const m = innerWidth <= 640; return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${m ? Math.min(w, 800) : Math.min(w, 1600)}&q=${m ? 60 : 75}`; };
+const CUT = id => id.startsWith('http') ? 'class="cut" ' : '';
+const IMG = (id, w = 600) => { if (id.startsWith('http')) return id; const m = innerWidth <= 640; return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${m ? Math.min(w, 800) : Math.min(w, 1600)}&q=${m ? 60 : 75}`; };
 const sar = n => (Math.round(n * 100) / 100).toLocaleString('en-US', {maximumFractionDigits: 2}) + ' ر.س';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const store = {get(k, d) { try { return JSON.parse(localStorage.getItem('se_' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('se_' + k, JSON.stringify(v)); } catch (e) {} }};
@@ -18,13 +19,13 @@ let tt; const toast = t => { const el = $('#toast'); el.textContent = t; el.clas
 const stars = r => `<span class="stars" role="img" aria-label="التقييم ${r} من 5">${[1, 2, 3, 4, 5].map(i => `<svg class="ic ${i <= Math.round(r) ? 'on' : ''}"><use href="#i-star"/></svg>`).join('')}</span>`;
 
 /* ---------- render ---------- */
-$('#catGrid').innerHTML = D.cats.map(c => `<button class="cat" data-cat="${c.id}"><span class="cimg"><img src="${IMG(c.img, 400)}" alt="" loading="lazy"></span><b>${c.n}</b><small>${P.filter(p => p.cat === c.id).length} منتج</small></button>`).join('');
+$('#catGrid').innerHTML = D.cats.map(c => `<button class="cat" data-cat="${c.id}"><span class="cimg"><img ${CUT(c.img)}src="${IMG(c.img, 400)}" alt="" loading="lazy"></span><b>${c.n}</b><small>${P.filter(p => p.cat === c.id).length} منتج</small></button>`).join('');
 $('#brandRow').innerHTML = D.brands.map(b => `<button class="brand" data-brand="${b}">${b}</button>`).join('');
 $('#ftCats').innerHTML = D.cats.map(c => `<a href="#shop" data-cat="${c.id}">${c.n}</a>`).join('');
 $('#blogGrid').innerHTML = D.posts.map(([t, s, img, m]) => `<article class="post"><img src="${IMG(img, 600)}" alt="" loading="lazy"><div><small>${m} قراءة</small><h3>${t}</h3><p>${s}</p><button class="more" data-post>اقرأ المزيد <svg class="ic"><use href="#i-arrow"/></svg></button></div></article>`).join('');
 
 const card = p => `<article class="pc">
-  <div class="pc-img"><img src="${IMG(p.img, 500)}" alt="" loading="lazy">${p.old ? `<span class="off">-${Math.round((1 - p.price / p.old) * 100)}%</span>` : ''}${p.flag === 'best' ? '<span class="bs">الأكثر مبيعاً</span>' : ''}
+  <div class="pc-img"><img ${CUT(p.img)}src="${IMG(p.img, 500)}" alt="" loading="lazy">${p.old ? `<span class="off">-${Math.round((1 - p.price / p.old) * 100)}%</span>` : ''}${p.flag === 'best' ? '<span class="bs">الأكثر مبيعاً</span>' : ''}
     <button class="wbtn ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="أضف للمفضلة" aria-pressed="${wish.includes(p.id)}"><svg class="ic"><use href="#i-heart"/></svg></button></div>
   <div class="pc-b"><small class="br">${p.brand}</small><h3>${p.name}</h3>
     <div class="rt">${stars(p.rate)}<small>${p.rate} (${p.rev.toLocaleString('en-US')})</small></div>
@@ -78,7 +79,7 @@ const openCart = () => {
   const left = D.freeShipOver - (t.sub - t.disc);
   open(head('سلة التسوق', `${L.reduce((a, l) => a + l.q, 0)} منتجات`) + `<div class="sh-body">
     <div class="ship-bar"><span>${left > 0 ? `أضف ${sar(left)} للحصول على شحن مجاني` : '🎉 مبروك! حصلت على شحن مجاني'}</span><i style="--w:${Math.min(100, (t.sub - t.disc) / D.freeShipOver * 100)}%"></i></div>
-    ${L.map(({p, q}) => `<div class="line"><img src="${IMG(p.img, 200)}" alt=""><div><b>${p.name}</b><small>${sar(p.price)}</small>
+    ${L.map(({p, q}) => `<div class="cl"><img src="${IMG(p.img, 200)}" alt=""><div><b>${p.name}</b><small>${sar(p.price)}</small>
       <div class="qty"><button data-q="${p.id}" data-d="-1" aria-label="إنقاص">−</button><b>${q}</b><button data-q="${p.id}" data-d="1" aria-label="زيادة">+</button></div></div>
       <div class="lr"><b>${sar(p.price * q)}</b><button class="ibtn" data-rm="${p.id}" aria-label="حذف"><svg class="ic"><use href="#i-trash"/></svg></button></div></div>`).join('')}
     <form class="promo-f" id="promoF"><input id="promoIn" placeholder="كود الخصم (جرّب SAUDI10)" value="${esc(promo)}" aria-label="كود الخصم"><button class="btn btn-o btn-sm">تطبيق</button></form>
@@ -88,7 +89,7 @@ const openCart = () => {
 };
 const openWish = () => {
   const L = wish.map(byId).filter(Boolean);
-  open(head('المفضلة', `${L.length} منتج`) + (L.length ? `<div class="sh-body">${L.map(p => `<div class="line"><img src="${IMG(p.img, 200)}" alt=""><div><b>${p.name}</b><small>${sar(p.price)}</small></div><div class="lr"><button class="btn btn-g btn-sm" data-add="${p.id}">للسلة</button><button class="ibtn" data-wish="${p.id}" aria-label="إزالة"><svg class="ic"><use href="#i-trash"/></svg></button></div></div>`).join('')}</div>`
+  open(head('المفضلة', `${L.length} منتج`) + (L.length ? `<div class="sh-body">${L.map(p => `<div class="cl"><img src="${IMG(p.img, 200)}" alt=""><div><b>${p.name}</b><small>${sar(p.price)}</small></div><div class="lr"><button class="btn btn-g btn-sm" data-add="${p.id}">للسلة</button><button class="ibtn" data-wish="${p.id}" aria-label="إزالة"><svg class="ic"><use href="#i-trash"/></svg></button></div></div>`).join('')}</div>`
     : `<div class="sh-body blank"><svg class="ic"><use href="#i-heart"/></svg><b>ما عندك منتجات مفضلة</b><p class="dim">اضغط على القلب في أي منتج لحفظه هنا.</p></div>`), 'wish');
 };
 
