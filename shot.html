@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>shot</title><style>body{margin:0;background:#888;display:flex;flex-wrap:wrap;gap:10px;overflow:hidden}iframe{border:0;flex:none}img{height:230px;width:290px;object-fit:contain;background:#fff}figure{margin:0;font:11px sans-serif;width:290px}</style><div id="r" aria-hidden="true" inert></div><script>
+const q=new URLSearchParams(location.search),r=document.getElementById('r');r.style.cssText='display:contents';
+if(q.get('p')){const u=location.origin+'/'+q.get('p')+'/?z='+Date.now();r.innerHTML=`<iframe src="${u}" width="1374" height="859" scrolling="no"></iframe><iframe src="${u}m" width="485" height="992" scrolling="no"></iframe>`}
+if(q.get('i'))r.innerHTML=q.get('i').split(',').map(x=>`<figure><img src="${x.startsWith('http')?x:'https://images.unsplash.com/photo-'+x+'?w=500&q=70'}"><br>${x.slice(-60)}</figure>`).join('');
+</script>
