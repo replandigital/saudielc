@@ -9,15 +9,15 @@ window.SE = {
     {id: 'fryer', n: 'قلايات هوائية', img: 'https://m.media-amazon.com/images/I/81qUdTYhx4L._AC_SL500_.jpg'},
     {id: 'coffee', n: 'مكائن القهوة', img: 'https://m.media-amazon.com/images/I/61I+8hk4VLL._AC_SL500_.jpg'},
     {id: 'clean', n: 'أجهزة التنظيف', img: 'https://m.media-amazon.com/images/I/51Jq-Vnt7JL._AC_SL500_.jpg'},
-    {id: 'cool', n: 'مراوح وتبريد', img: '1565151443833-29bf2ba5dd8d'},
+    {id: 'cool', n: 'مراوح وتبريد', img: '1618941716939-553df3c6c278'},
     {id: 'small', n: 'أجهزة صغيرة', img: 'https://m.media-amazon.com/images/I/61QY1+rAPBL._AC_SL500_.jpg'},
   ],
   brands: ['فيليبس', 'تيفال', 'كينوود', 'براون', 'ديلونجي', 'بلاك آند ديكر', 'نيكاي', 'سامسونج'],
   /* id, cat, brand, name, price, old, img, rating, reviews, flags */
   items: [
-    ['wm1', 'big', 'سامسونج', 'غسالة سامسونج أوتوماتيك 8 كجم تحميل أمامي', 1399, 1699, 'https://images.samsung.com/is/image/samsung/p6pim/ph/ww70fg3m05twtc/gallery/ph-ww3000fm-561566-ww70fg3m05twtc-548621224?$1164_776_PNG$', 4.7, 860, 'best'],
+    ['wm1', 'big', 'سامسونج', 'غسالة سامسونج أوتوماتيك 8 كجم تحميل أمامي', 1399, 1699, 'https://images.samsung.com/is/image/samsung/p6pim/ph/ww70fg3m05twtc/gallery/ph-ww3000fm-561566-ww70fg3m05twtc-548621224?$1164_776_PNG$', 4.7, 1310, 'best'],
     ['wm2', 'big', 'سامسونج', 'غسالة سامسونج 9 كجم رمادي', 1899, 2199, 'https://images.samsung.com/is/image/samsung/assets/sa_en/home-appliances/lnb/Appliances_MainCategory_1-10.png?$ORIGIN_PNG$', 4.7, 344, ''],
-    ['rf1', 'big', 'سامسونج', 'ثلاجة سامسونج ببابين فرنسيين 600 لتر ستانلس', 3999, 4799, 'https://images.samsung.com/is/image/samsung/p6pim/latin_en/rf22a4010s9-ap/gallery/latin-en-rf4500-rf22a4010s9-ap-530731055?$1164_776_PNG$', 4.8, 412, 'best'],
+    ['rf1', 'big', 'سامسونج', 'ثلاجة سامسونج ببابين فرنسيين 600 لتر ستانلس', 3999, 4799, 'https://images.samsung.com/is/image/samsung/p6pim/latin_en/rf22a4010s9-ap/gallery/latin-en-rf4500-rf22a4010s9-ap-530731055?$1164_776_PNG$', 4.8, 1270, 'best'],
     ['rf2', 'big', 'سامسونج', 'ثلاجة سامسونج دولابي 634 لتر', 2499, 2899, 'https://images.samsung.com/is/image/samsung/assets/uk/ux4/da/Appliances_MainCategory_1-1.png?$ORIGIN_PNG$', 4.4, 236, ''],
     ['af1', 'fryer', 'فيليبس', 'قلاية هوائية فيليبس XL سعة 6.2 لتر 2000 واط', 549, 699, 'https://m.media-amazon.com/images/I/81qUdTYhx4L._AC_SL500_.jpg', 4.8, 1240, 'best'],
     ['af2', 'fryer', 'تيفال', 'قلاية هوائية تيفال إيزي فراي 4.2 لتر', 349, 429, 'https://m.media-amazon.com/images/I/61ckygnqacL._AC_SL500_.jpg', 4.6, 860, 'best'],
